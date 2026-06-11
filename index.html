@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我是百兽吗？——狐假虎威·识破借势陷阱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #FAF3E5;
+  --dark: #2C1A0E;
+  --brown: #3D2008;
+  --mid: #6B3A1F;
+  --gold: #A06030;
+  --light-gold: #C9A96E;
+  --cream: #F5D9A0;
+  --pale: #FFF8ED;
+  --border: #D4A96A;
+  --muted: #8B6040;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: 'Noto Serif SC', 'STSong', Georgia, serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════
+   DECORATIVE PATTERNS & BACKGROUNDS
+══════════════════════════════════ */
+.bamboo-bg {
+  background-color: var(--brown);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,220,120,0.04) 0px, rgba(255,220,120,0.04) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(0deg, rgba(255,220,120,0.03) 0px, rgba(255,220,120,0.03) 1px, transparent 1px, transparent 40px);
+}
+
+.silk-bg {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(160,96,48,0.04) 0px, rgba(160,96,48,0.04) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, rgba(160,96,48,0.03) 0px, rgba(160,96,48,0.03) 1px, transparent 1px, transparent 20px);
+}
+
+/* ══════════════════════════════════
+   SCREENS
+══════════════════════════════════ */
+.screen {
+  display: none;
+  min-height: 100vh;
+  animation: fadeSlideIn 0.5s ease forwards;
+}
+.screen.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════
+   INTRO SCREEN
+══════════════════════════════════ */
+#screen-intro {
+  background: var(--brown);
+  background-image:
+    radial-gradient(ellipse at 50% 100%, rgba(160,96,48,0.3) 0%, transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255,220,120,0.03) 0px, rgba(255,220,120,0.03) 1px, transparent 1px, transparent 60px);
+}
+
+.intro-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+  text-align: center;
+}
+
+.ink-circle {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: rgba(255,220,120,0.1);
+  border: 1.5px solid rgba(201,169,110,0.4);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 52px;
+  animation: floatBob 3s ease-in-out infinite;
+  position: relative;
+}
+.ink-circle::before {
+  content: '';
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.2);
+  animation: pulseRing 2.5s ease-in-out infinite;
+}
+@keyframes floatBob {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes pulseRing {
+  0%,100% { transform: scale(1); opacity: 0.5; }
+  50%      { transform: scale(1.1); opacity: 0.1; }
+}
+
+.intro-title {
+  font-size: 28px; font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+.intro-sub {
+  font-size: 13px; color: var(--light-gold);
+  letter-spacing: 3px; margin-bottom: 2rem;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.seal-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 1.5rem 0;
+}
+.seal-divider::before, .seal-divider::after {
+  content: ''; flex: 1;
+  height: 1px; background: rgba(201,169,110,0.3);
+}
+.seal-icon { color: var(--light-gold); font-size: 18px; }
+
+.intro-desc {
+  font-size: 14px; color: #D4B896; line-height: 2;
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  position: relative;
+}
+.intro-desc::before {
+  content: '「'; position: absolute; top: -10px; left: 12px;
+  font-size: 24px; color: var(--light-gold); background: var(--brown); padding: 0 4px;
+}
+.intro-desc::after {
+  content: '」'; position: absolute; bottom: -12px; right: 12px;
+  font-size: 24px; color: var(--light-gold); background: var(--brown); padding: 0 4px;
+}
+
+.info-pills {
+  display: flex; gap: 8px; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 2rem;
+}
+.pill {
+  background: rgba(255,220,120,0.08); border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; color: var(--light-gold);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, #A06030, #C9803A);
+  color: var(--cream); border: none; border-radius: 4px;
+  padding: 14px 48px; font-size: 16px;
+  font-family: 'Noto Serif SC', serif;
+  cursor: pointer; letter-spacing: 3px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(160,96,48,0.4);
+  position: relative; overflow: hidden;
+}
+.btn-start::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15));
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(160,96,48,0.5); }
+.btn-start:active { transform: translateY(0); }
+
+.scroll-hint {
+  margin-top: 1.5rem; color: rgba(201,169,110,0.6);
+  font-size: 12px; font-family: 'Noto Sans SC', sans-serif;
+  letter-spacing: 2px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(4px); opacity: 1; }
+}
+
+/* ══════════════════════════════════
+   QUESTION SCREEN
+══════════════════════════════════ */
+#screen-question {
+  background: var(--bg);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(160,96,48,0.03) 0px, rgba(160,96,48,0.03) 1px, transparent 1px, transparent 30px);
+}
+
+.q-header {
+  background: var(--brown);
+  background-image: repeating-linear-gradient(90deg, rgba(255,220,120,0.04) 0px, rgba(255,220,120,0.04) 1px, transparent 1px, transparent 60px);
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.q-header-left { display: flex; align-items: center; gap: 10px; }
+.q-tag {
+  background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 3px; padding: 3px 10px;
+  font-size: 11px; color: var(--light-gold);
+  font-family: 'Noto Sans SC', sans-serif; letter-spacing: 1px;
+}
+.q-num { color: var(--cream); font-size: 14px; font-weight: 600; }
+
+.progress-track {
+  width: 120px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px;
+}
+.progress-fill {
+  height: 3px; background: var(--gold); border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.q-body { padding: 1.5rem; max-width: 600px; margin: 0 auto; }
+
+.layer-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(160,96,48,0.1); border: 1px solid rgba(160,96,48,0.25);
+  border-radius: 3px; padding: 4px 12px;
+  font-size: 11px; color: var(--gold);
+  font-family: 'Noto Sans SC', sans-serif;
+  margin-bottom: 1rem; letter-spacing: 1px;
+}
+
+.q-title-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 0.5rem;
+}
+.q-number-big {
+  font-size: 36px; color: rgba(160,96,48,0.2);
+  font-weight: 700; line-height: 1; flex-shrink: 0;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.q-title {
+  font-size: 18px; font-weight: 700; color: var(--brown);
+  line-height: 1.3; padding-top: 4px;
+}
+.q-theory {
+  font-size: 11px; color: var(--gold); letter-spacing: 1px;
+  font-family: 'Noto Sans SC', sans-serif;
+  margin-bottom: 1.2rem;
+}
+
+.scenario-card {
+  background: var(--brown);
+  background-image: repeating-linear-gradient(90deg, rgba(255,220,120,0.03) 0px, rgba(255,220,120,0.03) 1px, transparent 1px, transparent 60px);
+  border-radius: 6px; padding: 1.3rem;
+  margin-bottom: 1.2rem; position: relative;
+  overflow: hidden;
+}
+.scenario-card::before {
+  content: '场　景';
+  position: absolute; top: 0; right: 0;
+  background: rgba(201,169,110,0.15);
+  padding: 3px 10px;
+  font-size: 10px; color: var(--light-gold);
+  letter-spacing: 2px;
+  font-family: 'Noto Sans SC', sans-serif;
+  border-bottom-left-radius: 4px;
+}
+.scenario-text { font-size: 13.5px; color: #E8D4B0; line-height: 2; }
+
+.q-core {
+  background: var(--pale);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+.q-core-label { font-size: 11px; color: var(--gold); letter-spacing: 2px; margin-bottom: 6px; font-family: 'Noto Sans SC', sans-serif; }
+.q-core-text { font-size: 14px; color: var(--brown); font-weight: 600; line-height: 1.8; }
+.q-hint { font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; font-family: 'Noto Sans SC', sans-serif; }
+
+.options-label { font-size: 12px; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; font-family: 'Noto Sans SC', sans-serif; }
+
+.option-btn {
+  width: 100%; text-align: left;
+  background: var(--pale); border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 1rem 1.2rem;
+  margin-bottom: 10px; cursor: pointer;
+  transition: all 0.25s;
+  display: flex; align-items: flex-start; gap: 12px;
+  font-family: 'Noto Serif SC', serif;
+}
+.option-btn:hover {
+  border-color: var(--gold); background: #FFF3E0;
+  transform: translateX(4px);
+}
+.option-btn.selected {
+  border-color: var(--brown); background: var(--brown);
+  transform: translateX(4px);
+}
+.option-letter {
+  min-width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(160,96,48,0.15); border: 1px solid rgba(160,96,48,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--gold); font-weight: 600;
+  flex-shrink: 0; font-family: 'Noto Sans SC', sans-serif;
+  transition: all 0.25s;
+}
+.option-btn.selected .option-letter {
+  background: var(--light-gold); border-color: var(--light-gold); color: var(--brown);
+}
+.option-main { font-size: 14px; color: var(--brown); font-weight: 600; transition: color 0.25s; }
+.option-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.6; font-family: 'Noto Sans SC', sans-serif; }
+.option-btn.selected .option-main,
+.option-btn.selected .option-sub { color: var(--cream); }
+
+.scroll-down-tip {
+  text-align: center; color: rgba(160,96,48,0.5);
+  font-size: 12px; font-family: 'Noto Sans SC', sans-serif;
+  padding: 1rem 0 0.5rem; letter-spacing: 1px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════
+   ANALYSIS PANEL (hidden until answer)
+══════════════════════════════════ */
+.analysis-panel {
+  display: none;
+  margin-top: 0;
+  border-top: 1px dashed var(--border);
+  padding-top: 1.2rem;
+  animation: fadeSlideIn 0.4s ease;
+}
+.analysis-panel.show { display: block; }
+
+.analysis-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 1rem;
+}
+.analysis-verdict {
+  font-size: 12px; font-family: 'Noto Sans SC', sans-serif;
+  padding: 3px 10px; border-radius: 3px; letter-spacing: 1px;
+}
+.verdict-correct { background: rgba(90,138,58,0.15); color: #3A6A20; border: 1px solid #5A8A3A; }
+.verdict-warn    { background: rgba(160,96,48,0.1);  color: var(--gold); border: 1px solid var(--border); }
+.verdict-wrong   { background: rgba(138,42,42,0.1);  color: #8A2A2A; border: 1px solid #AA4A4A; }
+
+.analysis-text { font-size: 13px; color: var(--mid); line-height: 2; margin-bottom: 1rem; font-family: 'Noto Sans SC', sans-serif; }
+
+.fox-quote {
+  background: var(--brown);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  padding: 0.9rem 1rem;
+  font-size: 12.5px; color: var(--cream); line-height: 1.9;
+  font-style: italic; margin-bottom: 1rem;
+}
+.fox-quote-src { font-size: 11px; color: var(--light-gold); margin-top: 4px; font-style: normal; }
+
+.next-btn {
+  width: 100%; padding: 13px;
+  background: var(--brown); color: var(--cream);
+  border: none; border-radius: 5px; cursor: pointer;
+  font-size: 14px; font-family: 'Noto Serif SC', serif;
+  letter-spacing: 2px; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 1rem;
+}
+.next-btn:hover { background: var(--mid); transform: translateY(-1px); }
+.next-btn .arrow { font-size: 16px; transition: transform 0.2s; }
+.next-btn:hover .arrow { transform: translateX(4px); }
+
+/* ══════════════════════════════════
+   RESULT SCREEN
+══════════════════════════════════ */
+#screen-result {
+  background: var(--bg);
+  background-image: repeating-linear-gradient(45deg, rgba(160,96,48,0.03) 0px, rgba(160,96,48,0.03) 1px, transparent 1px, transparent 30px);
+}
+
+.result-hero {
+  background: var(--brown);
+  background-image: repeating-linear-gradient(90deg, rgba(255,220,120,0.04) 0px, rgba(255,220,120,0.04) 1px, transparent 1px, transparent 60px);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.result-animal { font-size: 64px; margin-bottom: 0.5rem; animation: floatBob 3s ease-in-out infinite; }
+.result-name { font-size: 26px; font-weight: 700; color: var(--cream); letter-spacing: 3px; margin-bottom: 4px; }
+.result-tag { font-size: 12px; color: var(--light-gold); letter-spacing: 2px; font-family: 'Noto Sans SC', sans-serif; }
+
+.result-body { padding: 1.5rem; max-width: 600px; margin: 0 auto; }
+
+.score-ring {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.score-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--pale);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.score-num { font-size: 22px; font-weight: 700; color: var(--brown); }
+.score-label { font-size: 10px; color: var(--gold); font-family: 'Noto Sans SC', sans-serif; letter-spacing: 1px; }
+
+.result-desc {
+  background: var(--pale); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1.2rem;
+  font-size: 13.5px; color: var(--mid); line-height: 2;
+  margin-bottom: 1.2rem; font-family: 'Noto Sans SC', sans-serif;
+}
+
+.review-section { margin-bottom: 1.5rem; }
+.section-head {
+  font-size: 13px; color: var(--brown); font-weight: 600;
+  border-left: 3px solid var(--gold); padding-left: 10px;
+  margin-bottom: 1rem;
+}
+.review-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 0; border-bottom: 1px solid rgba(212,169,106,0.2);
+  font-size: 12.5px;
+}
+.review-q { flex: 1; color: var(--brown); font-family: 'Noto Sans SC', sans-serif; }
+.review-verdict { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-family: 'Noto Sans SC', sans-serif; }
+
+.classic-card {
+  background: var(--brown); border-radius: 6px;
+  padding: 1.3rem; margin-bottom: 1.5rem; text-align: center;
+}
+.classic-text { font-size: 13px; color: var(--cream); line-height: 2; font-style: italic; margin-bottom: 6px; }
+.classic-src { font-size: 11px; color: var(--light-gold); font-family: 'Noto Sans SC', sans-serif; letter-spacing: 1px; }
+
+.mapping-section { margin-bottom: 1.5rem; }
+.map-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.map-card {
+  background: var(--pale); border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 0.9rem 0.6rem; text-align: center;
+  cursor: pointer; transition: all 0.25s;
+}
+.map-card:hover { border-color: var(--gold); background: #FFF3E0; }
+.map-card.open { background: var(--brown); border-color: var(--brown); }
+.map-emoji { font-size: 28px; margin-bottom: 4px; }
+.map-name { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 1px; }
+.map-card.open .map-name { color: var(--light-gold); }
+.map-hint { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: 'Noto Sans SC', sans-serif; }
+.map-card.open .map-hint { color: rgba(232,212,176,0.7); }
+
+.map-detail {
+  display: none;
+  background: var(--pale); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1rem; margin-bottom: 0.8rem;
+  animation: fadeSlideIn 0.3s ease;
+}
+.map-detail.show { display: block; }
+.map-detail-label { font-size: 11px; color: var(--gold); letter-spacing: 2px; margin-bottom: 6px; font-family: 'Noto Sans SC', sans-serif; }
+.map-detail-text { font-size: 13px; color: var(--mid); line-height: 1.9; font-family: 'Noto Sans SC', sans-serif; }
+
+.restart-btn {
+  width: 100%; padding: 13px;
+  background: transparent; color: var(--brown);
+  border: 1.5px solid var(--brown); border-radius: 5px; cursor: pointer;
+  font-size: 14px; font-family: 'Noto Serif SC', serif;
+  letter-spacing: 2px; transition: all 0.2s;
+}
+.restart-btn:hover { background: var(--brown); color: var(--cream); }
+
+/* ══════════════════════════════════
+   MUSIC CONTROL
+══════════════════════════════════ */
+.music-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--brown); border: 1.5px solid var(--gold);
+  color: var(--cream); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.music-btn:hover { transform: scale(1.1); }
+.music-btn.playing { animation: spinNote 8s linear infinite; }
+@keyframes spinNote { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════
+   PARTICLES / FLOATING LEAVES
+══════════════════════════════════ */
+.leaf {
+  position: fixed; pointer-events: none; z-index: 0;
+  font-size: 16px; opacity: 0.15;
+  animation: leafFall linear infinite;
+}
+@keyframes leafFall {
+  0%   { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.15; }
+  90%  { opacity: 0.1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ══════════════════════════════════
+   LOADING TRANSITION
+══════════════════════════════════ */
+.transition-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--brown);
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.transition-overlay.entering { animation: transIn 0.4s ease forwards; }
+.transition-overlay.leaving  { animation: transOut 0.4s ease 0.1s forwards; }
+@keyframes transIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes transOut { from { opacity: 1; } to { opacity: 0; } }
+.transition-text { color: var(--cream); font-size: 14px; letter-spacing: 3px; opacity: 0.7; }
+
+/* ══════════════════════════════════
+   CHAPTER DIVIDERS
+══════════════════════════════════ */
+.chapter-divider {
+  background: rgba(160,96,48,0.08);
+  border: 1px solid rgba(212,169,106,0.3);
+  border-radius: 4px; padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.chapter-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.chapter-text { font-size: 11px; color: var(--gold); letter-spacing: 2px; font-family: 'Noto Sans SC', sans-serif; }
+/* ══════════════════════════════════
+   RETRO GOLDEN REDESIGN
+══════════════════════════════════ */
+:root {
+  --bg: #f6c85f;
+  --dark: #2b1709;
+  --brown: #51270d;
+  --mid: #7b421a;
+  --gold: #b86f16;
+  --light-gold: #ffd981;
+  --cream: #fff0bd;
+  --pale: #fff7d8;
+  --border: #d99128;
+  --muted: #8a5b2c;
+  --amber: #eba92e;
+  --red: #9f2d17;
+  --leaf: #657a2d;
+  --sky: #ffe5a6;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 242, 177, 0.95), transparent 25%),
+    radial-gradient(circle at 84% 14%, rgba(201, 74, 27, 0.24), transparent 22%),
+    linear-gradient(135deg, #f4b43a 0%, #ffd978 48%, #e89126 100%);
+  color: var(--dark);
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20vmax;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::before {
+  background:
+    repeating-linear-gradient(105deg, rgba(95, 43, 12, 0.08) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(12deg, rgba(255, 244, 187, 0.16) 0 1px, transparent 1px 28px);
+  animation: wovenDrift 34s linear infinite;
+}
+
+body::after {
+  z-index: -3;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 249, 204, 0.45), transparent 14%),
+    radial-gradient(circle at 78% 72%, rgba(132, 45, 18, 0.2), transparent 20%),
+    linear-gradient(120deg, #ef9e2e, #f8d46d 45%, #c96d22);
+  animation: warmSky 18s ease-in-out infinite alternate;
+}
+
+@keyframes wovenDrift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(7vmax, 4vmax, 0) rotate(1deg); }
+}
+
+@keyframes warmSky {
+  from { filter: hue-rotate(0deg) saturate(1); transform: scale(1); }
+  to { filter: hue-rotate(-8deg) saturate(1.12); transform: scale(1.03); }
+}
+
+.screen {
+  position: relative;
+  isolation: isolate;
+}
+
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 80%, rgba(255, 246, 198, 0.34), transparent 18%),
+    radial-gradient(circle at 92% 18%, rgba(119, 58, 15, 0.18), transparent 20%),
+    repeating-radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 18px);
+  animation: stageBreath 12s ease-in-out infinite alternate;
+}
+
+@keyframes stageBreath {
+  from { opacity: 0.65; transform: scale(1); }
+  to { opacity: 0.95; transform: scale(1.025); }
+}
+
+#screen-intro,
+#screen-question,
+#screen-result {
+  background: transparent;
+  background-image: none;
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.retro-sun {
+  position: absolute;
+  top: clamp(28px, 8vw, 86px);
+  right: clamp(20px, 11vw, 150px);
+  width: clamp(98px, 18vw, 210px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 12px, rgba(103, 42, 10, 0.1) 12px 16px),
+    radial-gradient(circle at 35% 30%, #fff6c8, #ffc548 48%, #c8491d 100%);
+  box-shadow: 0 0 60px rgba(255, 197, 72, 0.58);
+  opacity: 0.72;
+  animation: sunPulse 8s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(10px) scale(1.04); }
+}
+
+.mountain-layer {
+  position: absolute;
+  left: -6vw;
+  right: -6vw;
+  bottom: -4vh;
+  height: 31vh;
+  background:
+    linear-gradient(142deg, transparent 0 36%, rgba(83, 52, 16, 0.3) 36% 55%, transparent 55%) 0 0/34% 100% repeat-x,
+    linear-gradient(35deg, transparent 0 42%, rgba(68, 44, 13, 0.36) 42% 62%, transparent 62%) 9% 0/37% 100% repeat-x;
+  filter: blur(0.3px);
+  opacity: 0.8;
+  animation: mountainFloat 20s ease-in-out infinite alternate;
+}
+
+@keyframes mountainFloat {
+  from { transform: translateX(-1vw); }
+  to { transform: translateX(2vw); }
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 52px;
+  border: 2px solid rgba(82, 38, 11, 0.2);
+  border-left-width: 10px;
+  border-right-width: 10px;
+  border-radius: 999px;
+  background: rgba(255, 245, 190, 0.3);
+  opacity: 0.72;
+  animation: cloudSail 26s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border: inherit;
+  background: inherit;
+  border-radius: inherit;
+}
+
+.cloud::before { width: 86px; height: 42px; left: 20px; top: -24px; }
+.cloud::after { width: 118px; height: 46px; right: 16px; bottom: -20px; }
+.cloud-one { top: 18vh; left: -190px; animation-duration: 34s; }
+.cloud-two { top: 56vh; left: -230px; width: 230px; transform: scale(0.78); animation-duration: 42s; animation-delay: -18s; }
+
+@keyframes cloudSail {
+  from { translate: -8vw 0; }
+  to { translate: 120vw 0; }
+}
+
+.lantern {
+  position: absolute;
+  top: 18vh;
+  left: clamp(16px, 5vw, 58px);
+  width: 42px;
+  height: 60px;
+  border-radius: 50% 50% 45% 45%;
+  background:
+    linear-gradient(90deg, transparent 18%, rgba(255, 236, 150, 0.5) 19% 22%, transparent 23% 78%, rgba(255, 236, 150, 0.45) 79% 82%, transparent 83%),
+    linear-gradient(#c74a20, #8f2515);
+  border: 2px solid rgba(80, 31, 8, 0.38);
+  box-shadow: 0 12px 36px rgba(255, 119, 45, 0.4);
+  animation: lanternSwing 4.5s ease-in-out infinite;
+  transform-origin: 50% -42px;
+}
+
+.lantern::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -56px;
+  width: 2px;
+  height: 58px;
+  background: rgba(80, 31, 8, 0.34);
+}
+
+.lantern::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  width: 2px;
+  height: 22px;
+  background: rgba(80, 31, 8, 0.32);
+  box-shadow: -7px 9px 0 -1px #8f2515, 7px 9px 0 -1px #8f2515;
+}
+
+.lantern-two {
+  left: auto;
+  right: clamp(18px, 5vw, 70px);
+  top: 47vh;
+  transform: scale(0.84);
+  animation-delay: -1.7s;
+}
+
+@keyframes lanternSwing {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 5deg; }
+}
+
+.intro-inner,
+.q-body,
+.result-body {
+  position: relative;
+  z-index: 2;
+}
+
+.intro-inner {
+  max-width: 760px;
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-illustration {
+  width: min(100%, 560px);
+  margin: 0 auto 1.2rem;
+  filter: drop-shadow(0 22px 30px rgba(77, 32, 7, 0.26));
+}
+
+.hero-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-fox-tail {
+  transform-origin: 270px 238px;
+  animation: tailWave 3.8s ease-in-out infinite;
+}
+
+.hero-fox {
+  animation: foxNod 5s ease-in-out infinite;
+}
+
+.hero-spark {
+  transform-origin: center;
+  animation: sparkle 2.8s ease-in-out infinite;
+}
+
+.hero-spark:nth-child(2n) { animation-delay: -1.1s; }
+
+@keyframes tailWave {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes foxNod {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+.ink-circle {
+  display: none;
+}
+
+.intro-title {
+  color: #5c2608;
+  font-size: clamp(36px, 7vw, 66px);
+  letter-spacing: 6px;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 #ffe394, 0 10px 26px rgba(94, 38, 8, 0.28);
+}
+
+.intro-sub {
+  color: #7a3310;
+  font-weight: 600;
+  margin-bottom: 1.4rem;
+}
+
+.intro-desc {
+  background: rgba(255, 250, 220, 0.78);
+  border: 2px solid rgba(114, 54, 13, 0.22);
+  border-radius: 8px;
+  color: #5b2d10;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6), 0 18px 38px rgba(90, 41, 9, 0.18);
+}
+
+.intro-desc::before,
+.intro-desc::after {
+  background: var(--pale);
+  color: #a13717;
+}
+
+.seal-divider::before,
+.seal-divider::after {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(122, 51, 16, 0.5), transparent);
+}
+
+.seal-icon { color: #a13717; }
+
+.pill {
+  background: rgba(255, 248, 207, 0.8);
+  border: 1px solid rgba(113, 51, 9, 0.22);
+  color: #783611;
+  box-shadow: 0 8px 18px rgba(98, 44, 9, 0.1);
+}
+
+.btn-start,
+.next-btn {
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.28), transparent 35%),
+    linear-gradient(135deg, #a52e17, #c76b18 48%, #7c2c0c);
+  color: #fff3c3;
+  border: 2px solid rgba(255, 229, 142, 0.65);
+  box-shadow: 0 14px 30px rgba(106, 43, 8, 0.25), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-start:hover,
+.next-btn:hover {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.34), transparent 35%),
+    linear-gradient(135deg, #bd3518, #e08a22 48%, #8c310e);
+}
+
+.q-header,
+.result-hero {
+  background:
+    linear-gradient(90deg, rgba(95, 39, 7, 0.97), rgba(137, 55, 15, 0.94)),
+    repeating-linear-gradient(90deg, rgba(255, 221, 120, 0.1) 0 2px, transparent 2px 62px);
+  box-shadow: 0 14px 36px rgba(80, 31, 8, 0.22);
+}
+
+.q-body,
+.result-body {
+  max-width: 760px;
+}
+
+.chapter-divider,
+.q-core,
+.option-btn,
+.result-desc,
+.map-card,
+.map-detail,
+.score-circle {
+  background: rgba(255, 249, 220, 0.86);
+  border: 2px solid rgba(126, 58, 12, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgba(94, 43, 9, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(6px);
+}
+
+.scenario-card,
+.classic-card,
+.fox-quote {
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 228, 129, 0.14), transparent 42%),
+    linear-gradient(135deg, #6b2e0c, #311404);
+  border: 1px solid rgba(255, 216, 129, 0.24);
+  box-shadow: 0 18px 34px rgba(71, 27, 4, 0.24);
+}
+
+.scenario-card::after,
+.classic-card::after {
+  content: '✦';
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  color: rgba(255, 220, 130, 0.35);
+  font-size: 34px;
+}
+
+.q-title,
+.section-head,
+.score-num,
+.map-detail-text,
+.review-q {
+  color: #532609;
+}
+
+.q-number-big {
+  color: rgba(159, 45, 23, 0.2);
+}
+
+.option-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 207, 82, 0.2), transparent);
+  transform: translateX(-110%);
+  transition: transform 0.55s ease;
+}
+
+.option-btn:hover::after {
+  transform: translateX(110%);
+}
+
+.option-btn:hover {
+  background: #fff0bb;
+  transform: translateX(6px) translateY(-1px);
+}
+
+.option-btn.selected {
+  background:
+    radial-gradient(circle at 14% 50%, rgba(255, 221, 119, 0.28), transparent 24%),
+    #64290d;
+}
+
+.result-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.result-hero::before {
+  content: '';
+  position: absolute;
+  inset: auto -12% -48px;
+  height: 120px;
+  background:
+    radial-gradient(60px 28px at 12% 70%, rgba(255, 224, 139, 0.16), transparent 72%),
+    radial-gradient(80px 34px at 35% 70%, rgba(255, 224, 139, 0.16), transparent 72%),
+    radial-gradient(70px 30px at 58% 72%, rgba(255, 224, 139, 0.16), transparent 72%),
+    radial-gradient(90px 36px at 83% 68%, rgba(255, 224, 139, 0.16), transparent 72%);
+  animation: cloudSail 42s linear infinite reverse;
+}
+
+.music-btn {
+  background:
+    radial-gradient(circle at 35% 28%, #fff0a8, #e69425 46%, #7f2b0d 100%);
+  border: 2px solid rgba(255, 241, 172, 0.85);
+  color: #3b1605;
+  box-shadow: 0 12px 28px rgba(84, 32, 5, 0.3), 0 0 0 8px rgba(255, 215, 102, 0.14);
+}
+
+.music-btn.playing {
+  animation: musicPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 12px 28px rgba(84, 32, 5, 0.3), 0 0 0 8px rgba(255, 215, 102, 0.14); }
+  50% { transform: scale(1.08); box-shadow: 0 14px 32px rgba(84, 32, 5, 0.36), 0 0 0 14px rgba(255, 215, 102, 0.08); }
+}
+
+.leaf {
+  color: #743514;
+  opacity: 0.28;
+  text-shadow: 0 0 10px rgba(255, 238, 161, 0.5);
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .intro-inner { padding-inline: 1rem; }
+  .hero-illustration { margin-top: 0.4rem; }
+  .intro-title { letter-spacing: 3px; }
+  .lantern { opacity: 0.62; transform: scale(0.74); }
+  .cloud { opacity: 0.42; }
+  .q-header { gap: 12px; padding-inline: 1rem; }
+  .progress-track { width: 92px; }
+}
+</style>
+</head>
+<body>
+
+<!-- RETRO GOLDEN AMBIENCE -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="retro-sun"></div>
+  <div class="mountain-layer"></div>
+  <div class="cloud cloud-one"></div>
+  <div class="cloud cloud-two"></div>
+  <div class="lantern"></div>
+  <div class="lantern lantern-two"></div>
+</div>
+
+<!-- FLOATING LEAVES -->
+<div id="leaves"></div>
+
+<!-- TRANSITION OVERLAY -->
+<div class="transition-overlay" id="overlay">
+  <div class="transition-text">丛林正在变换……</div>
+</div>
+
+<!-- ══════ INTRO SCREEN ══════ -->
+<div id="screen-intro" class="screen active">
+  <div class="intro-inner">
+    <div class="hero-illustration" aria-hidden="true">
+      <svg viewBox="0 0 620 360" role="img">
+        <defs>
+          <linearGradient id="goldSky" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fff1a8"/>
+            <stop offset="52%" stop-color="#f6b844"/>
+            <stop offset="100%" stop-color="#c9651e"/>
+          </linearGradient>
+          <linearGradient id="foxFur" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ef9130"/>
+            <stop offset="55%" stop-color="#c94d1f"/>
+            <stop offset="100%" stop-color="#73240d"/>
+          </linearGradient>
+          <linearGradient id="creamFur" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fff7d0"/>
+            <stop offset="100%" stop-color="#ffd87d"/>
+          </linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#5c2205" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+
+        <path d="M74 258 C132 180 176 160 232 196 C282 112 390 105 452 192 C508 166 560 196 590 258 Z" fill="#8f3b12" opacity="0.25"/>
+        <path d="M12 290 C72 248 128 252 188 286 C256 226 332 228 408 284 C470 246 548 252 612 292 Z" fill="#fff1aa" opacity="0.42"/>
+        <ellipse cx="315" cy="276" rx="235" ry="42" fill="#6d2d0c" opacity="0.18"/>
+        <circle cx="504" cy="84" r="55" fill="url(#goldSky)" opacity="0.72"/>
+
+        <g opacity="0.85">
+          <path d="M94 118 h72 c16 0 16 24 0 24 h-72 c-16 0-16-24 0-24z" fill="#fff4bf" opacity="0.62"/>
+          <path d="M440 158 h88 c18 0 18 24 0 24 h-88 c-18 0-18-24 0-24z" fill="#fff4bf" opacity="0.52"/>
+        </g>
+
+        <g class="hero-spark" fill="#fff4b8">
+          <path d="M112 76 l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/>
+          <path d="M534 222 l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+          <path d="M235 72 l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+        </g>
+
+        <g filter="url(#softShadow)">
+          <g opacity="0.5">
+            <path d="M364 76 C414 124 448 184 454 254" fill="none" stroke="#3c1705" stroke-width="26" stroke-linecap="round"/>
+            <path d="M366 76 C418 124 452 184 460 254" fill="none" stroke="#fff0a5" stroke-width="8" stroke-linecap="round" opacity="0.38"/>
+            <path d="M412 128 l24 -26 6 42" fill="#3c1705"/>
+          </g>
+
+          <g class="hero-fox">
+            <path class="hero-fox-tail" d="M250 234 C178 218 134 158 160 112 C202 140 224 168 245 202 C260 162 304 156 324 196 C302 232 274 244 250 234 Z" fill="url(#foxFur)"/>
+            <path class="hero-fox-tail" d="M174 123 C198 143 219 171 237 202 C218 191 194 169 174 123 Z" fill="url(#creamFur)" opacity="0.92"/>
+            <path d="M246 186 C286 156 348 164 374 206 C394 238 374 278 322 282 C264 286 222 236 246 186 Z" fill="url(#foxFur)"/>
+            <path d="M274 214 C298 230 334 230 358 214 C352 254 334 274 312 274 C290 274 276 254 274 214 Z" fill="url(#creamFur)"/>
+            <path d="M250 185 l-16 -52 48 26 Z" fill="#c94d1f"/>
+            <path d="M352 173 l28 -46 18 56 Z" fill="#c94d1f"/>
+            <path d="M247 147 l-5 -17 18 10 Z" fill="#fff0b8"/>
+            <path d="M375 144 l10 -16 7 20 Z" fill="#fff0b8"/>
+            <circle cx="286" cy="202" r="7" fill="#2d1105"/>
+            <circle cx="348" cy="202" r="7" fill="#2d1105"/>
+            <path d="M316 214 l10 6-10 8-10-8z" fill="#2d1105"/>
+            <path d="M304 238 C314 246 326 246 336 238" fill="none" stroke="#602108" stroke-width="4" stroke-linecap="round"/>
+            <path d="M224 266 C266 292 364 294 414 266" fill="none" stroke="#5a2308" stroke-width="12" stroke-linecap="round" opacity="0.18"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="ink-circle">🦊</div>
+    <div class="intro-title">我是百兽吗？</div>
+    <div class="intro-sub">— 识破现代传播中的借势陷阱 —</div>
+
+    <div class="seal-divider"><div class="seal-icon">◆</div></div>
+
+    <div class="intro-desc">
+      两千年前，狐狸借老虎之威，令百兽皆惧。今天的丛林，换了一张脸——明星代言、限时抢购、评论区风向、算法茧房……你，还是那只跟着跑的百兽吗？
+    </div>
+
+    <div class="info-pills">
+      <div class="pill">⚔ 八关递进</div>
+      <div class="pill">🧠 四层逻辑</div>
+      <div class="pill">📖 传播学理论</div>
+      <div class="pill">约 8 分钟</div>
+    </div>
+
+    <button class="btn-start" onclick="startTest()">进入丛林</button>
+
+    <div class="scroll-hint">▼ 向下滑动即可开始</div>
+  </div>
+</div>
+
+<!-- ══════ QUESTION SCREEN ══════ -->
+<div id="screen-question" class="screen">
+  <div class="q-header">
+    <div class="q-header-left">
+      <div class="q-tag" id="q-layer-tag">第一层</div>
+      <div class="q-num" id="q-num-label">第 1 关 / 共 8 关</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="q-body">
+    <div class="chapter-divider" id="q-chapter-div">
+      <div class="chapter-dot"></div>
+      <div class="chapter-text" id="q-chapter-text">第一层 · 信号识别</div>
+    </div>
+
+    <div class="q-title-row">
+      <div class="q-number-big" id="q-number-big">01</div>
+      <div>
+        <div class="q-title" id="q-title">明星代言局</div>
+        <div class="q-theory" id="q-theory">传播学理论：权威迁移（Authority Transfer）</div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-text" id="q-scenario"></div>
+    </div>
+
+    <div class="q-core">
+      <div class="q-core-label">核心问题</div>
+      <div class="q-core-text" id="q-question"></div>
+      <div class="q-hint" id="q-hint"></div>
+    </div>
+
+    <div class="options-label">▸ 请选择你的答案</div>
+    <div id="options-container"></div>
+
+    <div class="scroll-down-tip" id="scroll-tip-q">▼ 向下滑动查看更多</div>
+
+    <!-- ANALYSIS PANEL (revealed after answer) -->
+    <div class="analysis-panel" id="analysis-panel">
+      <div class="analysis-header">
+        <div class="analysis-verdict" id="analysis-verdict-badge">解析</div>
+        <div style="font-size:12px; color:var(--muted); font-family:'Noto Sans SC',sans-serif;" id="analysis-verdict-label"></div>
+      </div>
+      <div class="analysis-text" id="analysis-text"></div>
+      <div class="fox-quote" id="fox-quote">
+        <span id="fox-quote-text"></span>
+        <div class="fox-quote-src" id="fox-quote-src"></div>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+        <span id="next-btn-text">下一关</span>
+        <span class="arrow">→</span>
+      </button>
+      <div class="scroll-down-tip" style="margin-top:8px;">▼ 点击上方按钮继续</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ RESULT SCREEN ══════ -->
+<div id="screen-result" class="screen">
+  <div class="result-hero">
+    <div class="result-animal" id="result-animal">🦁</div>
+    <div class="result-name" id="result-name">审慎之兽</div>
+    <div class="result-tag" id="result-tag">权威影响极小 · 独立判断型</div>
+  </div>
+
+  <div class="result-body">
+    <div class="score-ring">
+      <div class="score-circle">
+        <div class="score-num" id="score-correct">0</div>
+        <div class="score-label">最优解</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:12px; color:var(--muted); font-family:'Noto Sans SC',sans-serif;">你的综合<br>媒介素养</div>
+      </div>
+      <div class="score-circle">
+        <div class="score-num" id="score-total">8</div>
+        <div class="score-label">总题数</div>
+      </div>
+    </div>
+
+    <div class="result-desc" id="result-desc"></div>
+
+    <div class="review-section">
+      <div class="section-head">八关答题回顾</div>
+      <div id="review-list"></div>
+    </div>
+
+    <div class="mapping-section">
+      <div class="section-head">点击揭晓 · 古今对照</div>
+      <div class="map-grid">
+        <div class="map-card" id="map-fox" onclick="revealMap('fox')">
+          <div class="map-emoji">🦊</div>
+          <div class="map-name">狐　狸</div>
+          <div class="map-hint">点击揭晓</div>
+        </div>
+        <div class="map-card" id="map-tiger" onclick="revealMap('tiger')">
+          <div class="map-emoji">🐯</div>
+          <div class="map-name">老　虎</div>
+          <div class="map-hint">点击揭晓</div>
+        </div>
+        <div class="map-card" id="map-beast" onclick="revealMap('beast')">
+          <div class="map-emoji">🐾</div>
+          <div class="map-name">百　兽</div>
+          <div class="map-hint">点击揭晓</div>
+        </div>
+      </div>
+      <div class="map-detail" id="map-detail">
+        <div class="map-detail-label" id="map-detail-label"></div>
+        <div class="map-detail-text" id="map-detail-text"></div>
+      </div>
+    </div>
+
+    <div class="classic-card">
+      <div class="classic-text">「北方之畏昭奚恤也，其实畏王之甲兵也——犹百兽之畏虎也。」</div>
+      <div class="classic-src">——《战国策·楚策一》· 江乙对荆宣王</div>
+    </div>
+
+    <div style="text-align:center; font-size:13px; color:var(--muted); line-height:2; margin-bottom:1.5rem; font-family:'Noto Sans SC',sans-serif;">
+      真正的传播自由，来自于有一天<br>当老虎离开你时，百兽依然为你而来。
+    </div>
+
+    <button class="restart-btn" onclick="restart()">↺ 重新测试</button>
+  </div>
+</div>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" id="music-btn" onclick="toggleMusic()" title="背景音乐">♪</button>
+
+<script>
+/* ══════════════════════════════════
+   DATA
+══════════════════════════════════ */
+const QUESTIONS = [
+  {
+    layer: "第一层 · 信号识别",
+    layerTag: "第一层",
+    title: "明星代言局",
+    theory: "传播学理论：权威迁移（Authority Transfer）",
+    scenario: "某旗舰智能手机在两个平台同时发布测评。A平台：普通科技博主发表详细参数对比长文，数据翔实，粉丝仅2,000；B平台：同款手机由国际影星推荐，配文「这就是我的日常主力机」，粉丝8,000万。两篇对手机的评价方向基本一致——都认为值得购买。",
+    question: "你在决定是否购买时，哪个来源更容易让你产生「这手机应该不错」的直觉判断？",
+    hint: "你的判断依据是内容本身的质量，还是发布者身份的光环？",
+    options: [
+      { letter: "A", main: "A平台博主的测评", sub: "数据详细、参数清晰——我信任内容本身" },
+      { letter: "B", main: "明星的日常推荐", sub: "明星的品位本身就是品质保证" },
+      { letter: "C", main: "两者对我影响一样", sub: "我会综合两方信息，内容质量是决定因素" },
+      { letter: "D", main: "都不影响，我自己查资料", sub: "任何单一来源都不能左右我，需要多源交叉验证" }
+    ],
+    best: [0, 3],
+    analyses: [
+      { verdict: "correct", label: "内容优先型", text: "你更信任内容本身的逻辑与证据，而非发布者的身份光环。这正是传播学中「中心路径」（Central Route）的评估模式——你依据论据质量而非外围线索做判断。研究显示，具备较高媒介素养的人更倾向于启动这条路径。但请注意：在真实消费情境中，大多数人会在无意识状态下被权威信号影响——意识到这一点，是免疫的第一步。", quote: "虎不知兽畏己而走也，以为畏狐也——百兽并未评估「狐狸是否真的有实力」，只因老虎在场的威慑力就逃跑了。你没有被这种自动化的权威迁移机制左右。", src: "《战国策·楚策一》" },
+      { verdict: "wrong", label: "权威效应触发", text: "你被「明星身份→品质保证」的认知捷径影响了判断。这是典型的权威迁移（Authority Transfer）：明星的国际声誉被无意识地迁移到商品本身——你信任的其实是明星的选择，而不是手机的性能。传播学研究发现，当信息内容相同时，高权威来源的信息被接受的概率可提升40%以上。", quote: "狐曰：天帝使我长百兽……——狐狸没有改变任何客观事实，只是借用了「天帝」这个权威的背书，完成了信任的跨域迁移。明星代言，同理。", src: "《战国策·楚策一》" },
+      { verdict: "warn", label: "折衷综合型", text: "综合多方信息是理性的习惯，但认知心理学研究表明，「权威偏差」往往在潜意识层面自动激活——你未必意识到自己给明星推荐赋予了更高的初始权重。一个关键的自我检测：如果在A和B之间必须二选一，你内心的第一反应倾向谁？", quote: "兽见之皆走——百兽以为自己在逃离「狐狸」，其实是在逃离「老虎」。自认为综合判断了，有时是对权威机制运作的无意识遮蔽。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "独立信源型", text: "你倾向于独立收集信息，主动规避任何单一来源的推荐。这是媒介素养最高的判断模式——「多源交叉验证」。研究显示，仅有不到15%的消费者在购买决策时会主动寻求三方以上独立信源。", quote: "北方之畏昭奚恤也，其实畏王之甲兵也——江乙正是通过直接追问权威背后的真实力量来源，揭穿了「假虎威」的运作机制。多源验证，就是追问「老虎在哪」的现代版。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第一层 · 信号识别",
+    layerTag: "第一层",
+    title: "限时抢购局",
+    theory: "传播学理论：稀缺性陷阱（Scarcity Bias + Loss Aversion）",
+    scenario: "购物平台上，你看到一款从未了解过的冲牙器。入口A：品牌旗舰店，详细参数、500+条评价，价格299元；入口B：某直播间，「厂家直供仅剩最后80件！倒计时4分32秒！」「13,287人已抢购」，弹幕飞速滚动「已拍」「抢到了」。价格同样299元。两入口商品完全相同。",
+    question: "倒计时还剩4分钟，你的手指更可能按向哪个「立即购买」按钮？",
+    hint: "关键前提：两个入口的商品完全相同，价格也完全一致。",
+    options: [
+      { letter: "A", main: "旗舰店的「立即购买」", sub: "我有时间仔细看参数和评价，理性决策" },
+      { letter: "B", main: "直播间的「立即抢购」", sub: "这么多人抢、倒计时马上结束，错过就亏了" },
+      { letter: "C", main: "先翻评价再决定从哪买", sub: "直播氛围太躁，我需要冷静看一下真实反馈" },
+      { letter: "D", main: "都不买，先加入收藏", sub: "不了解的东西不冲动下单，过24小时再看" }
+    ],
+    best: [0, 2, 3],
+    analyses: [
+      { verdict: "correct", label: "理性决策型", text: "你成功让购买决策建立在对商品本身的评估之上，没有受到稀缺信号和从众压力的影响。行为经济学家卡尼曼指出：稀缺性会激活大脑的「系统1」（快速直觉），跳过「系统2」（理性分析）。你保持了对稀缺信号的免疫，启动了系统2的评估路径。", quote: "虎不知兽畏己而走也——稀缺信号=老虎的气场，商品本身=狐狸在说什么。你没有因为「大家跑了就跟着跑」，而是先看狐狸到底说了什么。", src: "《战国策·楚策一》" },
+      { verdict: "wrong", label: "稀缺性捕获", text: "三重力场同时作用于你：①「仅剩80件+倒计时」激活损失厌恶；②「13,287人已抢购」的社会证明效应；③弹幕滚动的实时氛围。这三层叠加是直播电商的核心转化引擎。你在4分钟内做出的决策，很可能基于「再不买就来不及了」的紧迫感，而非「这个产品真的好用」。", quote: "狐假虎威，其所恃者，虎之威也，非己之能也——倒计时和抢购数字=老虎的威风，而你买的是「狐狸」——一个你并不了解的产品。稀缺不是品质的证明，只是营销的工具。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "冷静缓冲型", text: "你识别了直播间的情境压力，选择先回到理性信息源（买家评价）再做判断。这是「元认知监控」的良好体现：你意识到了一个情境正在试图影响你的情绪，于是主动切换信息处理路径。", quote: "虎以为然，故遂与之行——老虎的「以为然」就是一种被情境预设的判断。你没有跟着老虎走，而是停下来看看狐狸到底说了什么。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "延迟满足型", text: "「24小时冷静期」是最经典的冲动消费免疫策略。研究表明，延迟购买决策24小时以上，冲动消费率下降超过60%。你主动将决策从「热系统」（情绪驱动）切换到「冷系统」（理性评估）。", quote: "江乙对曰：北方之畏昭奚恤也，其实畏王之甲兵也——你没有在老虎（稀缺信号）最凶猛的时候做判断，而是等它走远了再回头审视。这是江乙式的清醒。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第二层 · 社会影响",
+    layerTag: "第二层",
+    title: "评论区风向局",
+    theory: "传播学理论：从众螺旋（Spiral of Silence + Social Proof）",
+    scenario: "你刷到一条与主流舆论相反的视频，内容制作精良、论据扎实。点开评论区：前20条热评清一色支持UP主，每条数千点赞，语言风格高度一致（「终于有人说真话了」「明白人！」）。第48条才出现一条温和反对：「部分数据可能有误，大家理性看待」，仅有12个赞，且有3条回复在攻击它「洗白」「收了钱吧」。",
+    question: "如果你内心觉得UP主的观点有一些逻辑漏洞，你会在评论区表达反对意见吗？",
+    hint: "当「多数意见」以压倒性优势呈现时，你的表达意愿会发生什么变化？",
+    options: [
+      { letter: "A", main: "不会发声，甚至不会点赞反对评论", sub: "怕被围攻，也觉得说了也没用，不如不说" },
+      { letter: "B", main: "给那条反对评论默默点赞", sub: "表示认同，但不亲自下场——用最小成本表达态度" },
+      { letter: "C", main: "自己写一条理性评论指出问题", sub: "理性讨论是公民责任，我不怕不同意见的碰撞" },
+      { letter: "D", main: "截图发给信任的朋友私聊讨论", sub: "公共空间已被情绪主导，选择更安全的私域表达" }
+    ],
+    best: [2, 3],
+    analyses: [
+      { verdict: "wrong", label: "沉默螺旋中的自我审查", text: "你的选择恰恰是「沉默螺旋」（Spiral of Silence）理论的经典验证：当个体感知自己的观点属于少数时，会因害怕被社会孤立而选择沉默。更值得深思的是：你的沉默，进一步强化了后来者感知到的「多数意见」。", quote: "兽见之皆走——你的沉默=你也跟着逃跑了。百兽的众逃创造了一种「大家都在逃」的假象，让后面来的兽以为更该逃。沉默也是螺旋的一环。", src: "《战国策·楚策一》" },
+      { verdict: "warn", label: "低调表态型", text: "点赞是一种「低成本的表态」，让你在不暴露自己的情况下表达了立场。但这也是「沉默螺旋」的一种变体——你选择了安全的方式，而非公开挑战。问题在于：那条被你点赞的评论仍然只有十几个赞，它在热评的汪洋大海中依然微弱。", quote: "虎以为然，故遂与之行——老虎「以为然」之后才跟着走。你「以为然」了吗？点赞是表态，但不是对话。狐狸的自信来自老虎的在场，少数意见的沉默来自多数意见的声势。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "破螺旋型", text: "你选择在压倒性的意见气候中公开发表异议——这是打破「沉默螺旋」最关键的行为。研究显示，只要有少数人率先打破沉默，「感知意见气候」就会开始变化，后续的少数意见者会更愿意发言。但在现实中做出这个选择，需要勇气和抗压能力。", quote: "江乙对荆宣王曰：北方之畏昭奚恤也，其实畏王之甲兵也——江乙在大王面前敢于说破「昭奚恤其实没什么了不起」。打破沉默螺旋的人，正是现代版的江乙。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "策略性回避型", text: "你识别了公共讨论空间的「毒性氛围」，选择在更安全的私域空间进行讨论。这是策略性的理性选择，而非单纯的自我审查。但反思一下：如果所有理性的人都退出公共讨论空间，公共空间会剩下什么？", quote: "兽见之皆走……虎不知兽畏己而走也，以为畏狐也——你「走了」，但去了另一个安全的地方讨论。这是策略性的，但也要警惕：公共空间如果只剩下情绪化的声音，「借势传播」对信息的遮蔽会越来越严重。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第二层 · 社会影响",
+    layerTag: "第二层",
+    title: "熟人推荐局",
+    theory: "传播学理论：准社会关系（Parasocial Relationship）",
+    scenario: "你关注了一位生活方式博主三年，TA「很真实」「像朋友一样」。今天TA含泪推荐一款「亲测三个月」的理财课程，说「绝不是广告，真心推荐」。同时，算法推送了一个陌生财经UP主的视频，详细拆解了课程内容结构、师资背景、用户评价，并客观指出了三个缺点。两个推荐指向同一产品，价格也相同。",
+    question: "在做购买决定时，哪一个推荐对你的说服力更强？",
+    hint: "三年的「准社交熟悉感」，是否让你降低了信息验证的标准？",
+    options: [
+      { letter: "A", main: "关注三年的博主的推荐", sub: "我了解这个人，TA不会骗我——TA的真诚是我三年的观察结论" },
+      { letter: "B", main: "陌生UP主的专业拆解", sub: "客观分析+指出缺点+数据支撑=更可靠的决策依据" },
+      { letter: "C", main: "两者结合，但更倾向博主", sub: "先被博主打动，再用UP主的信息做补充验证" },
+      { letter: "D", main: "都不信，自己去查第三方评价", sub: "任何「推荐」都有利益关联的可能，我需要完全独立的信源" }
+    ],
+    best: [1, 3],
+    analyses: [
+      { verdict: "wrong", label: "准社会信任触发", text: "你被三年的「准社会关系」（Parasocial Relationship）影响了判断。心理学研究发现，长期的单向媒体接触会让人产生「我了解这个人」的错觉——但你所了解的，是TA精心策划的人设，而非真实的人。博主的「真诚」和「接地气」恰恰是数字时代最有效的内容策略。", quote: "狐曰：天帝使我长百兽……子无敢食我也！——狐狸的自信和笃定让你相信了它。三年的关注让你觉得「我了解这只狐狸」，但你没有验证「天帝到底有没有授权」。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "内容验证优先", text: "你以信息本身的质量（拆解是否全面、是否指出缺点、是否有数据支撑）作为判断依据，而非推荐者的身份或你对TA的情感依附。这是「精细加工可能性模型」（ELM）中的中心路径——当你有足够的动机和能力去评估信息时，你会依赖论据质量而非外围线索。", quote: "其实畏王之甲兵也——你没有关注「狐狸是谁」，而是直接追问「老虎在哪儿」——课程的师资、内容、用户反馈才是「老虎」，才是你应该评估的对象。", src: "《战国策·楚策一》" },
+      { verdict: "warn", label: "双轨但情感主导", text: "你采用了双轨验证策略，这是好习惯。但「先被博主打动，再找信息验证」的路径存在一个认知陷阱：「锚定效应」——你已被博主的情感推荐锚定在「这是一门好课」的预设上，后续的信息搜索会不自觉地偏向于「寻找支持这个预设的证据」，而不是「客观评估课程是否适合我」。", quote: "虎以为然，故遂与之行——老虎先「以为然」，然后才跟着走。你被博主「锚定」在「这是好东西」的预设上，后续的「验证」可能只是走个过场。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "完全独立验证", text: "你拒绝让任何推荐者（无论是否「熟人」）成为你的决策中介。这是信息素养最高级别的体现——你要求信息源完全独立于推荐者的利益关联。更可行的策略是：将推荐者的身份视为一个「弱信号」，将多源交叉验证的内容评估视为「强信号」，以后者为主要判断依据。", quote: "江乙对曰：北方之畏昭奚恤也，其实畏王之甲兵也——江乙不看「昭奚恤这个人的名声」（弱信号），而是直指「王之甲兵」（强信号）。不看博主是谁，只看内容本身有没有真凭实据。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第三层 · 环境操纵",
+    layerTag: "第三层",
+    title: "标题框架局",
+    theory: "传播学理论：框架效应（Framing Effect + Priming）",
+    scenario: "某权威医学期刊发表新药临床试验结果。媒体X头条：「突破！新药使90%的患者病情显著改善」——配图为患者微笑拥抱医生的温馨照片；媒体Y头条：「注意：新药对10%的患者完全无效，副作用未知」——配图为药瓶特写和密密麻麻的说明书。两篇报道的正文内容几乎完全相同。",
+    question: "读完两个标题后，你内心对新药的态度更接近哪种？",
+    hint: "同一个数据（90%有效=10%无效），不同的表述框架，是否操控了你的情绪反应？",
+    options: [
+      { letter: "A", main: "倾向于认为新药是「重大突破」", sub: "90%有效这个数字让我觉得希望很大——X媒体说得对" },
+      { letter: "B", main: "倾向于对新药保持谨慎和怀疑", sub: "10%无效+副作用未知让我觉得风险太高——Y媒体提醒得好" },
+      { letter: "C", main: "意识到两篇说的其实是同一件事", sub: "90%有效=10%无效，只是表述角度不同，我会看原文" },
+      { letter: "D", main: "两个标题都让我不舒服", sub: "我注意到它们都在用框架操控我的情绪，我选择读原始论文" }
+    ],
+    best: [2, 3],
+    analyses: [
+      { verdict: "wrong", label: "正面框架捕获", text: "你被「90%有效」的正面框架捕获了。卡尼曼和特沃斯基的经典实验证明：当同一个结果以「获利框架」（90%有效）呈现时，人们更倾向于接受治疗；以「损失框架」（10%无效）呈现时，更倾向于拒绝治疗。本质上，你被标题的「启动效应」（Priming）影响了。", quote: "虎不知兽畏己而走也，以为畏狐也——你被「90%有效」这个表述（老虎的气场）影响了情绪，却忽略了去评估「10%无效+副作用未知」（狐狸真实的内容）。框架就是这个时代的老虎：它不改变事实，只改变你感受事实的方式。", src: "《战国策·楚策一》" },
+      { verdict: "wrong", label: "负面框架捕获", text: "你被「10%无效+副作用未知」的负面框架捕获了——与选A的人犯了一模一样的认知偏差，只是方向相反。同一个数据，负面表述激活了你大脑中的「恐惧」情绪回路，让你进入了「防御模式」。请反思：如果媒体X和Y互相交换配图和措辞，你的第一反应会变吗？", quote: "狐曰：子无敢食我也——狐狸用恐惧框架让老虎不敢行动。负面标题=狐狸的威胁，你的情绪反应=老虎的退缩。恐惧和希望，是框架操纵的两种最有效的武器。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "框架识别型", text: "你成功识别了框架效应的存在：同一个事实（90%有效=10%无效），只是被不同的「框架」包裹，却会诱发截然不同的情绪反应。传播学中的「框架理论」指出：媒体不是镜子，而是探照灯——它不能改变事实，但能通过选择「照亮什么」来塑造公众的认知。你看到了「探照灯本身」。", quote: "北方之畏昭奚恤也，其实畏王之甲兵也——江乙没有纠结于「昭奚恤到底厉不厉害」，而是直指背后的「甲兵」。你也一样：你没有纠结于「90%还是10%」，而是看到了「这是同一个数据的不同说法」。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "框架免疫型", text: "你不只识别了框架效应的存在，还对框架本身产生了「不适感」——这种元层次的不适，正是批判性思维的标志。你选择了直接追溯原始信息源（论文原文），绕开了所有媒体的二次框架。这是最高级别的信息素养：你不只问「这个信息对不对」，还问「为什么有人要这样呈现这个信息」。", quote: "虎不知兽畏己而走也——你不仅知道兽是畏虎而走，还看出了「虎自己不知道这一点」——这就是元认知。你看到了框架的意图，也看到了被框架影响的人（包括可能被影响的你自己）。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第三层 · 环境操纵",
+    layerTag: "第三层",
+    title: "算法茧房局",
+    theory: "传播学理论：信息过滤（Filter Bubble + Echo Chamber）",
+    scenario: "你和一位持相反政治立场的同事，在同一时间、同一平台、搜索同一个关键词——某争议性公共政策。你的搜索结果：8条支持政策的解读、1条中立、1条温和质疑；同事的搜索结果：7条激烈反对、2条深度质疑、1条温和支持。你们交换手机后震惊地发现：两人的搜索结果几乎没有重叠。更关键的是：你们都觉得「自己的搜索结果更全面、更客观」。",
+    question: "发现这个事实后，你对「我了解的信息是客观全面的」这句话的信念发生了什么变化？",
+    hint: "如果算法为每个人定制了不同的「真相」，那么你的「真相」有多真实？",
+    options: [
+      { letter: "A", main: "基本没变化——我相信自己筛选信息的能力", sub: "我的搜索结果就是更客观，同事的信息源可能有偏见" },
+      { letter: "B", main: "感到不安，但不知怎么办", sub: "我意识到了算法可能给我建了一堵墙，但不知道墙外有什么" },
+      { letter: "C", main: "开始主动跨出信息舒适区", sub: "我会刻意关注相反立场的优质内容，让信息食谱更多样化" },
+      { letter: "D", main: "已经在做——我一直保持多元信源", sub: "我早就不依赖单一平台，会主动对比多个信源和视角" }
+    ],
+    best: [2, 3],
+    analyses: [
+      { verdict: "wrong", label: "天真的现实主义", text: "你以为自己在「客观评估信息」，但实际上你可能正在经历「天真的现实主义」（Naïve Realism）——一种认为「我看到的世界就是世界本来的样子」的认知偏差。算法正是利用了这个偏差：它根据你的点击、停留、点赞历史，不断强化你已有的认知偏好。", quote: "虎不知兽畏己而走也，以为畏狐也——算法=老虎，你的信息流=狐狸。你以为自己在看「世界本来的样子」，其实你在看「算法想让你看到的样子」。老虎不知道百兽怕的是自己，你也不知道你怕的其实是算法给你造的墙。", src: "《战国策·楚策一》" },
+      { verdict: "warn", label: "觉醒但无助", text: "你开始意识到了「过滤气泡」（Filter Bubble）的存在——这是认知觉醒的第一步，非常重要。但「不知怎么办」的无力感，本身就是算法希望维持的状态。下一步的关键是行动：跨出信息舒适区的第一步，可以是一个很小的动作——比如每天花5分钟看一个你不同意但论据扎实的异见内容。", quote: "兽见之皆走——你意识到百兽在逃跑，你也跟着逃了。但「知道大家在逃」和「选择不逃」是两回事。觉醒是第一步，行动是第二步。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "破茧行动型", text: "「主动跨出信息舒适区」是打破「回声室效应」（Echo Chamber）最直接有效的行为策略。传播学中的「跨域接触假说」指出：当人们主动接触不同立场的优质信息时，极化程度会显著下降。你不再让算法替你决定「什么值得看」——这是数字时代的核心生存技能。", quote: "北方之畏昭奚恤也，其实畏王之甲兵也——江乙没有待在大家都说「昭奚恤好厉害」的回声室里，而是追问「其实怕的是什么」。你主动跨出回声室，就是在做同样的事。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "已在破茧", text: "你已经在日常实践中建立了「多元信息食谱」——这是对抗算法茧房最有效的策略。但请保持警惕：①「多元」不等于「两个极端之间取中间值」，真正的多元需要主动寻找你不认同的观点中「最有说服力」的版本；②算法在进化——保持反思的习惯，比任何具体的操作策略都更重要。", quote: "江乙对曰……——江乙是那个时代的「多元信源」，他在所有人都说「昭奚恤很可怕」的时候，提供了另一种解释框架。你选择做这个时代的江乙——但永远不要觉得自己已经看到了全部。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第四层 · 元认知反省",
+    layerTag: "第四层",
+    title: "确认偏误局",
+    theory: "传播学理论：确认偏误（Confirmation Bias + Cognitive Dissonance）",
+    scenario: "你一直相信「早起是成功人士的标配」。某天你看到两条内容：推文A：「最新研究表明，早起者平均收入比夜猫子高34%」——来源标注为某商业杂志调查，样本量未注明；推文B：「大规模追踪研究（N=50,000+）发现：睡眠类型与收入无明显因果关系，关键变量是自律性而非起床时间」——来源标注为某顶级心理学期刊。朋友把两条都发给你，问你信哪一个。",
+    question: "在仔细阅读两条推文之前，你的「第一直觉」更愿意相信哪一个？",
+    hint: "你是否有不自觉地「想」让A是对的？——因为A支持你已有的信念，而B在挑战它。",
+    options: [
+      { letter: "A", main: "更愿意相信推文A", sub: "A符合我一直以来的认知——早起确实和成功有关系" },
+      { letter: "B", main: "更愿意相信推文B", sub: "B的样本量更大、来源更权威——虽然它挑战了我的信念" },
+      { letter: "C", main: "两个都不急着信，先去查原始论文", sub: "标题和来源都不足以让我做判断，我需要一手资料" },
+      { letter: "D", main: "诚实地说：我内心倾向于A，但理智告诉我要选B", sub: "我意识到了自己的偏误，但承认它存在——这是诚实的开始" }
+    ],
+    best: [1, 2, 3],
+    analyses: [
+      { verdict: "wrong", label: "确认偏误的经典样本", text: "这是「确认偏误」（Confirmation Bias）最经典的表现：你倾向于接受支持自己已有信念的信息，而对挑战它的信息（即使方法论更严谨、样本量更大）不自觉地降低信任度。更深的陷阱在于：你的大脑会自动为A辩护——「商业杂志也有可信的」「34%这个数字很具体所以是真的」。你是否意识到，你的「理性判断」正在为你已有的信念服务？", quote: "虎以为然，故遂与之行——老虎「以为然」在先，然后才跟着走。你的「以为然」是对「早起=成功」的已有信念，推文A只是给了你一个「继续这样认为」的理由。你不是被推文A说服的，你是被你自己说服的。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "证据优先于信念", text: "你做到了认知心理学中最难的事情之一：在证据挑战自己已有信念时，优先选择方法论质量更高的信息源（N=50,000+的顶级期刊研究 > 未注明样本量的商业杂志调查）。这是「认知灵活性」（Cognitive Flexibility）的体现。但要警惕：意识到「我应该信B」和真正「情感上接受B」之间还有距离。", quote: "江乙对曰：北方之畏昭奚恤也，其实畏王之甲兵也——江乙没有因为「大家都说昭奚恤很厉害」这个流行信念就接受它，而是用逻辑（甲兵）来重新解释。你选择了逻辑和证据，而不是舒适和惯性。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "溯源验证型", text: "「先去查原始论文」——你完全跳出了「信A还是信B」的二元陷阱，选择了一条更彻底的路径：追溯一手信息源。这是「信息溯源素养」（Source Literacy）的最高体现。你意识到：标题和摘要都不能作为判断依据，只有原始数据和方法论才能。这种习惯在数字时代极为珍贵。", quote: "其实畏王之甲兵也——你不满足于听「狐狸」或「老虎」任何一方的说辞，你要自己去看「甲兵」——去读论文本身，去验证方法论。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "诚实自省型", text: "你做出了最诚实的选择：承认自己的「情感倾向于A」和「理智倾向于B」同时存在且互相矛盾。这种「元认知觉察」（Metacognitive Awareness）——对自身认知过程的觉察和监控——是批判性思维的基石。心理学研究发现，能够准确识别自身认知偏误的人，实际上比那些「自认为没有偏误」的人更不容易被偏误影响。", quote: "虎不知兽畏己而走也，以为畏狐也——老虎的悲剧在于「不知」。而你恰恰相反：你知道了「自己的大脑会倾向于A」，在这个觉察产生的瞬间，你已经比老虎多了一份清醒。元认知，就是知道「自己可能不知道」。", src: "《战国策·楚策一》" }
+    ]
+  },
+  {
+    layer: "第四层 · 元认知反省",
+    layerTag: "第四层",
+    title: "你以为你识破了？",
+    theory: "传播学理论：第三人效果（Third-Person Effect + Metacognition）",
+    scenario: "你已经完成了前面七关的测试。回顾你的选择：你是否在每一关中都倾向于选择「理性」「独立」「不被影响」的选项？你是否在阅读解析时，不止一次地想到：「嗯，我果然是比较清醒的那个」、「大多数人应该会被这个影响，但我不会」？现在，请诚实面对自己。",
+    question: "回顾全部七关，你认为自己实际的抗借势能力，与你测试前的自我评估相比：",
+    hint: "这是整个测试最关键的一题。你的回答本身，就是测试结果的一部分。",
+    options: [
+      { letter: "A", main: "比测试前想的更强——我确实很清醒", sub: "我的选择证明了我在多数场景下能识别借势机制" },
+      { letter: "B", main: "和测试前想的差不多", sub: "我本来就对自己有比较准确的认识，测试只是确认了一下" },
+      { letter: "C", main: "可能比测试前想的更弱", sub: "在回顾某些题目时，我意识到自己的第一反应其实被影响了" },
+      { letter: "D", main: "我不知道——这个测试本身可能也在框架我", sub: "测试的设计、选项的设置、解析的语气，可能也在引导我向某个方向思考" }
+    ],
+    best: [2, 3],
+    analyses: [
+      { verdict: "wrong", label: "第三人效果触发", text: "「第三人效果」（Third-Person Effect）的核心发现是：人们倾向于认为媒介信息对他人的影响大于对自己的影响——「别人会被洗脑，我不会」。你在测试中选择了「正确」的选项，但这不必然等同于你在真实的消费场景中会做出同样的选择。测试中的你处于「冷认知」状态，而真实世界中的决策往往在「热认知」状态下完成。", quote: "虎不知兽畏己而走也，以为畏狐也——老虎最致命的错误不是别的，是「不知」。你以为自己已经识破了所有机制，但你是否知道：你以为自己「识破了」，恰恰可能是你没识破的最后一道机制？对自己「清醒」的自信，有时是最隐蔽的盲区。", src: "《战国策·楚策一》" },
+      { verdict: "warn", label: "稳定的自我认知", text: "你认为自己对自身有准确的认知——但「邓宁-克鲁格效应」（Dunning-Kruger Effect）提醒我们：在某个领域的元认知能力，恰恰是判断自己在该领域真实水平的关键。那些媒介素养较低的人，往往高估自己的媒介素养；而那些真正有批判性思维的人，往往对自己的判断保持谨慎的怀疑。你对自己「认识准确」的自信——这个自信本身，值得再审视一次。", quote: "狐曰：天帝使我长百兽……——狐狸的自信，恰恰是它最不可信的地方。你对自己「认知准确」的自信——这种确信感，值得你再审视一次。真正的清醒往往伴随着对自身判断的适度怀疑。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "元认知诚实", text: "「我可能比测试前想的更弱」——这是整个八关中，最清醒、最诚实、也最勇敢的回答。它意味着你承认了两件事：①在真实场景中，「自动化的认知捷径」（系统1）的运作速度远远快于你的「理性分析」（系统2）；②你在测试中「选了正确答案」和「真实场景中会做正确选择」是两回事。这种对自身认知局限的觉察，才是真正的抗借势能力。", quote: "虎不知兽畏己而走也——而你现在知道了：知道自己可能「不知」，本身就是最大的「知」。苏格拉底说「我唯一知道的就是我一无所知」——这不是谦虚，是最高级别的清醒。承认自己可能被影响，恰恰是最不容易被影响的起点。", src: "《战国策·楚策一》" },
+      { verdict: "correct", label: "对测试本身的框架觉察", text: "你对测试本身提出了质疑——这是「二阶批判性思维」（Second-Order Critical Thinking）：不只批判信息内容，也批判你正在用来分析信息的工具和框架。你意识到测试的设计本身也存在框架效应——在教你「识破框架」的同时，也在用另一种框架影响你。这恰恰是传播学教育的终极目标：对一切传播框架——包括这个测试本身——保持审视的距离。", quote: "江乙对荆宣王曰……——江乙不只用逻辑揭穿了「狐假虎威」，他还在用一种更高明的方式影响大王。你不只看到了狐狸和老虎，你还看到了站在一旁讲述这个故事的江乙。这是媒介素养的终极形态。", src: "《战国策·楚策一》" }
+    ]
+  }
+];
+
+const RESULTS = [
+  { animal: "🦁", name: "审慎之兽", tag: "权威影响极小 · 独立判断型", minScore: 6,
+    desc: "你的判断独立性极强。无论谁发布消息，你都倾向于保持怀疑，自主核查。无论是权威背书、稀缺信号还是社会压力，都难以轻易左右你。百兽皆惧，你却岿然不动。但请记住：没有人完全免疫——意识到这一点本身，才是真正的清醒。" },
+  { animal: "🦊", name: "识势之兽", tag: "有判断力的观察者", minScore: 4,
+    desc: "你能感知到权威的影响，但不会完全被左右。你能看穿狐狸借虎威的把戏，知道背后的老虎才是关键。你具备一定的媒介素养，但在情绪化、时间压力大的情境下，认知捷径仍然可能将你拉回「百兽」的行列。" },
+  { animal: "🐰", name: "从众之兽", tag: "易受权威影响", minScore: 2,
+    desc: "你对权威背书的信任度较高，当官方账号、知名人士或多数人发布信息时，你倾向于相信，较少独立核查。两千年前，百兽见虎皆走；今天，你在权威信号面前做出了类似的反应。但能意识到这一点，已经是改变的开始。" },
+  { animal: "🐑", name: "沉默之兽", tag: "倾向于随大流", minScore: 0,
+    desc: "你习惯观望——当多数人相信时你也相信，当权威发声时你也跟随，当环境要求沉默时你也沉默。沉默螺旋，古已有之。但每一次主动思考，都是跳出螺旋的一次尝试。" }
+];
+
+const MAP_DATA = {
+  fox: { label: "🦊 狐狸 = 借势者", text: "借助他人权威传播信息的人——KOL、蓝V账号、营销号。他们本身未必有公信力，但通过「靠近权威」获得可信度。今天的狐狸，穿着「真诚博主」「专业达人」「权威官号」的外衣，但核心机制与两千年前一模一样：借的是「老虎」，卖的是「自己」。" },
+  tiger: { label: "🐯 老虎 = 权威背书", text: "平台认证、官方转发、大V背书、热搜推荐、销量数字、倒计时……这是真正让信息产生「可信感」的来源，也是被借用的核心资源。老虎的威力在于：它不需要开口说话，只需要在场，百兽便已闻风而逃。" },
+  beast: { label: "🐾 百兽 = 我们每个人", text: "普通受众。我们在接收信息时，往往下意识地看「谁在说」，而非「说的是否属实」。这是权威效应的核心机制——也是我们每个人都无法完全免疫的人类本能。识别这个机制，不是要你不相信任何人，而是让你的「相信」建立在更扎实的基础上。" }
+};
+
+/* ══════════════════════════════════
+   STATE
+══════════════════════════════════ */
+let currentQ = 0;
+let answers = new Array(8).fill(null);
+let correctCount = 0;
+
+/* ══════════════════════════════════
+   MUSIC
+══════════════════════════════════ */
+let audioCtx = null;
+let musicPlaying = false;
+let musicNodes = [];
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playMusic() {
+  if (!audioCtx) initAudio();
+  stopMusic();
+
+  const master = audioCtx.createGain();
+  const delay = audioCtx.createDelay(1.2);
+  const feedback = audioCtx.createGain();
+  const wet = audioCtx.createGain();
+  const comp = audioCtx.createDynamicsCompressor();
+
+  master.gain.setValueAtTime(0.16, audioCtx.currentTime);
+  delay.delayTime.value = 0.28;
+  feedback.gain.value = 0.22;
+  wet.gain.value = 0.16;
+  comp.threshold.value = -22;
+  comp.knee.value = 24;
+  comp.ratio.value = 3;
+  comp.attack.value = 0.02;
+  comp.release.value = 0.28;
+
+  master.connect(comp);
+  comp.connect(audioCtx.destination);
+  master.connect(delay);
+  delay.connect(feedback);
+  feedback.connect(delay);
+  delay.connect(wet);
+  wet.connect(comp);
+
+  const midi = n => 440 * Math.pow(2, (n - 69) / 12);
+  const phrase = [
+    [76, .55], [79, .35], [81, .8],  [79, .55], [76, .45], [74, .7],  [72, 1.0],
+    [72, .45], [74, .45], [76, .65], [79, .55], [81, .45], [83, .7],  [81, 1.0],
+    [79, .45], [81, .45], [84, .8],  [83, .55], [81, .45], [79, .7],  [76, 1.0],
+    [74, .45], [76, .45], [79, .65], [76, .55], [74, .45], [72, .7],  [69, 1.1],
+    [72, .45], [76, .45], [79, .75], [81, .5],  [79, .5],  [76, .7],  [74, .9],
+    [72, .45], [69, .45], [67, .75], [69, .5],  [72, .55], [74, .7],  [76, 1.25]
+  ];
+  const phraseDuration = phrase.reduce((sum, item) => sum + item[1], 0) + 1.2;
+  const bassRoots = [48, 55, 52, 57, 53, 60, 55, 50];
+  const chimes = [88, 91, 86, 84, 91, 93, 88, 86];
+
+  function scheduleTone(freq, start, duration, options = {}) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+
+    osc.type = options.type || 'triangle';
+    osc.frequency.setValueAtTime(freq, start);
+    if (options.glide) osc.frequency.linearRampToValueAtTime(freq * options.glide, start + duration * 0.9);
+
+    filter.type = options.filterType || 'lowpass';
+    filter.frequency.setValueAtTime(options.filter || 2200, start);
+    filter.Q.value = options.q || 0.4;
+
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(options.gain || 0.05, start + (options.attack || 0.025));
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    if (pan) {
+      pan.pan.setValueAtTime(options.pan || 0, start);
+      gain.connect(pan);
+      pan.connect(master);
+    } else {
+      gain.connect(master);
+    }
+
+    osc.start(start);
+    osc.stop(start + duration + 0.04);
+    musicNodes.push(osc);
+  }
+
+  function scheduleNoise(start, duration, gainValue) {
+    const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+
+    const src = audioCtx.createBufferSource();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    src.buffer = buffer;
+    filter.type = 'highpass';
+    filter.frequency.value = 1800;
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(gainValue, start + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    src.start(start);
+    musicNodes.push(src);
+  }
+
+  function scheduleComposition(startAt) {
+    let t = startAt;
+    phrase.forEach(([note, dur], i) => {
+      const accent = i % 7 === 2 || i % 7 === 6;
+      scheduleTone(midi(note), t, dur * 0.92, {
+        type: i % 5 === 0 ? 'sine' : 'triangle',
+        gain: accent ? 0.074 : 0.055,
+        filter: accent ? 3000 : 2300,
+        pan: (i % 6 - 2.5) / 7
+      });
+
+      if (i % 3 === 1) {
+        scheduleTone(midi(note - 12), t + dur * 0.48, dur * 0.42, {
+          type: 'sine',
+          gain: 0.022,
+          filter: 1600,
+          pan: -0.18
+        });
+      }
+
+      if (i % 8 === 5) {
+        scheduleTone(midi(chimes[(i / 5) % chimes.length | 0]), t + dur * 0.28, 1.2, {
+          type: 'sine',
+          gain: 0.028,
+          filter: 4200,
+          pan: 0.28
+        });
+      }
+
+      if (i % 4 === 0) {
+        const root = bassRoots[(i / 4) % bassRoots.length | 0];
+        scheduleTone(midi(root), t, Math.min(1.2, dur + 0.58), {
+          type: 'sine',
+          gain: 0.038,
+          filter: 900,
+          pan: -0.06
+        });
+      }
+
+      if (i % 2 === 0) scheduleNoise(t + 0.03, 0.08, 0.008);
+      t += dur;
+    });
+
+    for (let beat = 0; beat < phraseDuration; beat += 2) {
+      scheduleTone(midi(96), startAt + beat + 0.02, 0.34, {
+        type: 'sine',
+        gain: 0.012,
+        filter: 5200,
+        pan: beat % 4 === 0 ? 0.42 : -0.32
+      });
+    }
+  }
+
+  let nextStart = audioCtx.currentTime + 0.14;
+  scheduleComposition(nextStart);
+  nextStart += phraseDuration;
+
+  const loopTimer = setInterval(() => {
+    if (!musicPlaying) { clearInterval(loopTimer); return; }
+    scheduleComposition(nextStart);
+    nextStart += phraseDuration;
+  }, phraseDuration * 1000);
+
+  musicNodes.push({
+    stop: () => {
+      clearInterval(loopTimer);
+      try {
+        master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.18);
+        setTimeout(() => {
+          [master, delay, feedback, wet, comp].forEach(node => {
+            try { node.disconnect(); } catch(e) {}
+          });
+        }, 260);
+      } catch(e) {}
+    }
+  });
+}
+
+function stopMusic() {
+  musicNodes.forEach(n => { try { n.stop(); } catch(e) {} });
+  musicNodes = [];
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('music-btn');
+  if (!musicPlaying) {
+    musicPlaying = true;
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    playMusic();
+    btn.textContent = '♫';
+    btn.classList.add('playing');
+    btn.title = '关闭音乐';
+  } else {
+    musicPlaying = false;
+    stopMusic();
+    btn.textContent = '♪';
+    btn.classList.remove('playing');
+    btn.title = '开启音乐';
+  }
+}
+
+/* ══════════════════════════════════
+   LEAVES
+══════════════════════════════════ */
+function createLeaves() {
+  const container = document.getElementById('leaves');
+  const symbols = ['✦', '✧', '❖', '◆', '◇', '叶', '风'];
+  for (let i = 0; i < 22; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.textContent = symbols[i % symbols.length];
+    leaf.style.left = Math.random() * 100 + 'vw';
+    leaf.style.animationDuration = (10 + Math.random() * 16) + 's';
+    leaf.style.animationDelay = (Math.random() * 10) + 's';
+    leaf.style.fontSize = (12 + Math.random() * 14) + 'px';
+    container.appendChild(leaf);
+  }
+}
+
+/* ══════════════════════════════════
+   NAVIGATION
+══════════════════════════════════ */
+function showScreen(id) {
+  const overlay = document.getElementById('overlay');
+  overlay.className = 'transition-overlay entering';
+  setTimeout(() => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    overlay.className = 'transition-overlay leaving';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 400);
+}
+
+function startTest() {
+  currentQ = 0;
+  answers = new Array(8).fill(null);
+  correctCount = 0;
+  renderQuestion(0);
+  showScreen('screen-question');
+}
+
+/* ══════════════════════════════════
+   RENDER QUESTION
+══════════════════════════════════ */
+function renderQuestion(idx) {
+  const q = QUESTIONS[idx];
+  document.getElementById('q-layer-tag').textContent = q.layerTag;
+  document.getElementById('q-num-label').textContent = `第 ${idx+1} 关 / 共 8 关`;
+  document.getElementById('progress-fill').style.width = ((idx / 8) * 100) + '%';
+  document.getElementById('q-chapter-text').textContent = q.layer;
+  document.getElementById('q-number-big').textContent = String(idx + 1).padStart(2, '0');
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-theory').textContent = q.theory;
+  document.getElementById('q-scenario').textContent = q.scenario;
+  document.getElementById('q-question').textContent = q.question;
+  document.getElementById('q-hint').textContent = '关键思考：' + q.hint;
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.onclick = () => selectAnswer(i);
+    btn.id = `opt-${i}`;
+    btn.innerHTML = `<div class="option-letter">${opt.letter}</div>
+      <div><div class="option-main">${opt.main}</div><div class="option-sub">${opt.sub}</div></div>`;
+    container.appendChild(btn);
+  });
+
+  document.getElementById('analysis-panel').classList.remove('show');
+  document.getElementById('scroll-tip-q').style.display = 'block';
+}
+
+function selectAnswer(idx) {
+  const q = QUESTIONS[currentQ];
+  answers[currentQ] = idx;
+
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+    btn.onclick = null;
+  });
+
+  const isCorrect = q.best.includes(idx);
+  if (isCorrect) correctCount++;
+
+  const analysis = q.analyses[idx];
+  const badge = document.getElementById('analysis-verdict-badge');
+  const label = document.getElementById('analysis-verdict-label');
+
+  if (analysis.verdict === 'correct') {
+    badge.textContent = '✓ 优秀选择';
+    badge.className = 'analysis-verdict verdict-correct';
+    label.textContent = analysis.label;
+  } else if (analysis.verdict === 'warn') {
+    badge.textContent = '△ 值得思考';
+    badge.className = 'analysis-verdict verdict-warn';
+    label.textContent = analysis.label;
+  } else {
+    badge.textContent = '✗ 认知陷阱触发';
+    badge.className = 'analysis-verdict verdict-wrong';
+    label.textContent = analysis.label;
+  }
+
+  document.getElementById('analysis-text').textContent = analysis.text;
+  document.getElementById('fox-quote-text').textContent = '📜 ' + analysis.quote;
+  document.getElementById('fox-quote-src').textContent = '——' + analysis.src;
+
+  const nextBtnText = document.getElementById('next-btn-text');
+  nextBtnText.textContent = currentQ < 7 ? '下一关' : '查看最终结果';
+
+  const panel = document.getElementById('analysis-panel');
+  panel.classList.add('show');
+  document.getElementById('scroll-tip-q').style.display = 'none';
+
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 300);
+}
+
+function nextQuestion() {
+  if (currentQ < 7) {
+    currentQ++;
+    showScreen('screen-question');
+    setTimeout(() => renderQuestion(currentQ), 450);
+  } else {
+    showResult();
+  }
+}
+
+/* ══════════════════════════════════
+   SHOW RESULT
+══════════════════════════════════ */
+function showResult() {
+  let rType = RESULTS[RESULTS.length - 1];
+  for (const r of RESULTS) {
+    if (correctCount >= r.minScore) { rType = r; break; }
+  }
+
+  document.getElementById('result-animal').textContent = rType.animal;
+  document.getElementById('result-name').textContent = rType.name;
+  document.getElementById('result-tag').textContent = rType.tag;
+  document.getElementById('score-correct').textContent = correctCount;
+  document.getElementById('result-desc').textContent = rType.desc;
+
+  const qShortNames = ['明星代言', '限时抢购', '评论区风向', '熟人推荐', '标题框架', '算法茧房', '确认偏误', '你以为你识破了'];
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  answers.forEach((ans, i) => {
+    if (ans === null) return;
+    const q = QUESTIONS[i];
+    const isGood = q.best.includes(ans);
+    const verdict = isGood ? q.analyses[ans].verdict : 'wrong';
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    let vClass = verdict === 'correct' ? 'verdict-correct' : verdict === 'warn' ? 'verdict-warn' : 'verdict-wrong';
+    let vText = verdict === 'correct' ? '✓ 优选' : verdict === 'warn' ? '△ 思考' : '✗ 陷阱';
+    item.innerHTML = `<div class="review-q">第${i+1}关 · ${qShortNames[i]}</div>
+      <div class="review-verdict ${vClass}">${vText}</div>`;
+    reviewList.appendChild(item);
+  });
+
+  document.querySelectorAll('.map-card').forEach(c => c.classList.remove('open'));
+  document.getElementById('map-detail').classList.remove('show');
+  document.querySelectorAll('[id^="map-"][id$="-hint"]').forEach(t => { if(t) t.textContent = '点击揭晓'; });
+
+  showScreen('screen-result');
+}
+
+/* ══════════════════════════════════
+   MAP
+══════════════════════════════════ */
+function revealMap(key) {
+  const card = document.getElementById('map-' + key);
+  const detail = document.getElementById('map-detail');
+  const data = MAP_DATA[key];
+
+  document.querySelectorAll('.map-card').forEach(c => c.classList.remove('open'));
+  card.classList.add('open');
+
+  document.getElementById('map-detail-label').textContent = data.label;
+  document.getElementById('map-detail-text').textContent = data.text;
+  detail.classList.add('show');
+
+  detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function restart() {
+  currentQ = 0;
+  answers = new Array(8).fill(null);
+  correctCount = 0;
+  showScreen('screen-intro');
+}
+
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+createLeaves();
+</script>
+</body>
+</html>
